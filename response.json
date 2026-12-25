@@ -1,0 +1,226 @@
+{
+  "promotion_page": {
+    "id": 350,
+    "name": "PN95 Rong",
+    "title": "PN95",
+    "header_title": "🎁 রঙ আউটফিটে E-Bike Giveaway চলছে!",
+    "header_sub_title": "যেকোনো পণ্য কিনুন — Lucky Draw-এ নাম যাবে",
+    "header_button_text": "এখন ই জিতুন",
+    "header_icon": "🏍",
+    "description": "PN95",
+    "slug": "r-pn95",
+    "is_free_delevery": true,
+    "popup_enable": true,
+    "enable_popup": true,
+    "popup_text": "ফ্রি হোম ডেলিভারি সাথে ই-বাইক জেতার সুযোগ তো থাকছেই",
+    "whatsapp_prompt_text": "PN-95 Baggy Jeanse সম্পর্কে জানতে চাচ্ছি",
+    "branding_logo_path": "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/350/chatgpt-image-may-3-2026-01-13-33-am-small-1-elementor-io-optimized-20260503012410-1GnijB0g.webp",
+    "config": {
+      "header": {
+        "title": "🎁 রঙ আউটফিটে E-Bike Giveaway চলছে!",
+        "sub_title": "যেকোনো পণ্য কিনুন — Lucky Draw-এ নাম যাবে",
+        "button_text": "এখন ই জিতুন",
+        "icon": "🏍"
+      },
+      "popup": {
+        "enabled": true,
+        "text": "ফ্রি হোম ডেলিভারি সাথে ই-বাইক জেতার সুযোগ তো থাকছেই"
+      },
+      "countdown": {
+        "enabled": true,
+        "target_date": "2026-05-10 00:00:00",
+        "title": "অফার শেষ হতে বাকি",
+        "hide_when_expired": false
+      },
+      "promotion": {
+        "enabled": true,
+        "title_1": "১৬৫০ টাকার জিন্স প্যান্ট আজ মাত্র ১২৫০ টাকায়!",
+        "title_2": "১০০% অরজিনাল এক্সপোর্ট ওয়াশ জিন্স",
+        "cta_text": "এখনই অর্ডার করুন",
+        "gift_emoji": "১০০% এক্সপোর্ট ডেনিম কিনে জিতে নিতে পারেন ই-বাইক।"
+      },
+      "branding": {
+        "logo_path": "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/350/chatgpt-image-may-3-2026-01-13-33-am-small-1-elementor-io-optimized-20260503012410-1GnijB0g.webp",
+        "brand_name": "",
+        "tagline": ""
+      },
+      "youtube": {
+        "enabled": false,
+        "video_id": "TBYuA61wQwA",
+        "title": "প্রতিটা টি-শার্টে ইনশা-আল্লাহ সর্বোচ্চ মানের কোয়ালিটির গ্যারান্টি দিচ্ছে হায়াওয়্যার!",
+        "winner_name": "",
+        "winner_position": "",
+        "cta_text": "অর্ডার করতে ক্লিক করুন"
+      },
+      "winners_gallery": {
+        "enabled": false,
+        "title": "৮ আগষ্টের র‍্যাফেল ড্র এর বিজয়ীরা",
+        "subtitle": "রয়্যাল এনফিল্ড, Yamha FZ V4, ওমরাহ্‌, ল্যাপটপ",
+        "cta_text": "অর্ডার করুন",
+        "winners": [
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          },
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          },
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          },
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          },
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          },
+          {
+            "name": "প্রথম বিজয়ি",
+            "image": null
+          }
+        ]
+      },
+      "promotional_section": {
+        "enabled": true,
+        "image_path": "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/234/chatgpt-image-feb-20-2026-10-40-01-pm-20260220224045-KYVTNQAu.webp",
+        "title": "ডিটেলসঃ",
+        "description": "Brand Name: Tommy JEANS\nColor : Light Wash\nAvailable Size: 28 30 32 34 36 \nSIZE CHART\n📏 Pant Size Measurement (In Inch)\nSize\tLength\tHip\tLeg Opening\tCrutch\nSize 28 → Length: 38.5, Hip: 21, Leg Opening: 7, Crutch: 12.5\nSize 30 → Length: 38.5, Hip: 22, Leg Opening: 7.5, Crutch: 13\nSize 32 → Length: 39, Hip: 22.5, Leg Opening: 7.75, Crutch: 13.25\nSize 34 → Length: 39, Hip: 23, Leg Opening: 8, Crutch: 13.5\nSize 36 → Length: 39.5, Hip: 24, Leg Opening: 8.25, Crutch: 14\nSize 38 → Length: 39.5, Hip: 25, Leg Opening: 8.5, Crutch: 14.5",
+        "cta_text": "অর্ডার করুন"
+      },
+      "image_carousel": {
+        "enabled": true,
+        "title": "রঙ আউটফিট থেকে প্রডাক্ট কিনুন ই-বাইক জেতার স্বপ্ন বুনুন।",
+        "subtitle": "আমাদের কাস্টমার রিভিউ",
+        "images": [
+          "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/282/676164526-885091524583843-5849416436206492670-n-20260429151527-SQUg1hb0.webp",
+          "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/234/672326301-1501093334956016-3441637023053590915-n-20260421191409-439RyLQt.webp",
+          "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/234/670897993-1634913134404924-9003113253716660036-n-20260421191412-T8S11bBK.webp",
+          "https://alzeena-media.s3.ap-south-1.amazonaws.com/promotion/234/668542719-1475959734269695-4811492682731159421-n-20260421191422-IBeiBTtM.webp"
+        ]
+      },
+      "investment_section": {
+        "enabled": true,
+        "title": "🛍️ আজকে ডিসকাউন্ট চলছে!",
+        "description": "আজকের জন্য মাত্র ১২৫০ টাকা",
+        "cta_text": "অর্ডার করুন"
+      },
+      "checkout_section": {
+        "enabled": true,
+        "promotional_banner": {
+          "title": "প্রতি মাসে ১টি করে লাকি ড্র অনুষ্ঠিত হবে (মোট ৪ মাসে ৪টি ড্র)।",
+          "subtitle": "একজন গ্রাহক ১ বার প্রোডাক্ট ক্রয় করলে প্রাপ্ত কুপনটি পরবর্তী ৪টি ড্র-এ অংশগ্রহণ করতে পারবেন।"
+        },
+        "order_instructions": "অর্ডার করতে নিচের ফর্মে আপনার নাম, পূর্ণ ঠিকানা ও মোবাইল নম্বর লিখে “Place Order” বাটনে ক্লিক করুন",
+        "products": [
+          {
+            "product_id": 5365,
+            "sort_number": 1
+          }
+        ],
+        "delivery_charge": "0.00",
+        "delivery_text": "df",
+        "contact_info": []
+      }
+    },
+    "checkout_section_enabled": true,
+    "checkout_section_promotional_banner_title": "প্রতি মাসে ১টি করে লাকি ড্র অনুষ্ঠিত হবে (মোট ৪ মাসে ৪টি ড্র)।",
+    "checkout_section_promotional_banner_subtitle": "একজন গ্রাহক ১ বার প্রোডাক্ট ক্রয় করলে প্রাপ্ত কুপনটি পরবর্তী ৪টি ড্র-এ অংশগ্রহণ করতে পারবেন।",
+    "checkout_section_order_instructions": "অর্ডার করতে নিচের ফর্মে আপনার নাম, পূর্ণ ঠিকানা ও মোবাইল নম্বর লিখে “Place Order” বাটনে ক্লিক করুন",
+    "checkout_section_delivery_charge": "0.00",
+    "checkout_section_delivery_text": "df",
+    "checkout_section_contact_info": []
+  },
+  "product_list": [
+    {
+      "id": 5365,
+      "product_name": "PN95 Light Wash Tommy Jeans Pant",
+      "product_category_id": 1,
+      "product_code": "PN95 Light Wash",
+      "slug": "pn95-light-wash-tommy-jeans-pant-8986",
+      "product_details": "Brand Name: Tommy JEANS\nColor : Light Wash\nAvailable Size: 30 32 34 36 \nSIZE CHART\n📏 Pant Size Measurement (In Inch)\nSize\tLength\tHip\tLeg Opening\tCrutch\n30\t38.5 \t22\t7.5\t  13\n32\t39\t    22.5\t7.75\t  13.25\n34\t39\t    23\t8\t      13.5\n36\t39.5\t    24\t8.25\t  14\n38\t39.5\t    25\t8.5\t  14.5",
+      "product_feature": "1",
+      "product_color_id": 45,
+      "product_status": "1",
+      "product_sub_category_id": 11,
+      "product_image": "https://alzeena-media.s3.ap-south-1.amazonaws.com/products/chatgpt-image-feb-10-2026-12-42-37-pm-20260210124332-246vr7vT.webp",
+      "sell_price": 1650,
+      "discount_price": 1250,
+      "is_pre_order": true,
+      "details": [
+        {
+          "id": 38018,
+          "product_id": 5365,
+          "active": 1,
+          "product_size_id": 19,
+          "pro_qty": 1,
+          "size": {
+            "id": 19,
+            "size_name": "30"
+          }
+        },
+        {
+          "id": 38019,
+          "product_id": 5365,
+          "active": 1,
+          "product_size_id": 20,
+          "pro_qty": 1,
+          "size": {
+            "id": 20,
+            "size_name": "32"
+          }
+        },
+        {
+          "id": 38020,
+          "product_id": 5365,
+          "active": 1,
+          "product_size_id": 21,
+          "pro_qty": 1,
+          "size": {
+            "id": 21,
+            "size_name": "34"
+          }
+        },
+        {
+          "id": 38021,
+          "product_id": 5365,
+          "active": 1,
+          "product_size_id": 22,
+          "pro_qty": 1,
+          "size": {
+            "id": 22,
+            "size_name": "36"
+          }
+        },
+        {
+          "id": 38686,
+          "product_id": 5365,
+          "active": 1,
+          "product_size_id": 23,
+          "pro_qty": 1,
+          "size": {
+            "id": 23,
+            "size_name": "38"
+          }
+        }
+      ]
+    }
+  ],
+  "reviews": [],
+  "total_products": 1,
+  "debug_info": {
+    "requested_product_ids": [5365],
+    "sort_order": {
+      "5365": 1
+    },
+    "raw_checkout_products": [
+      {
+        "product_id": 5365,
+        "sort_number": 1
+      }
+    ]
+  }
+}

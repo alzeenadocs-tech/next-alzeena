@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script defer src="/api/store-config"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzeena | Modern Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slider-img { display: none; }
+        .slider-img.active { display: block; animation: fade 0.5s ease-in-out; }
+        @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 3️⃣ HEADER COMPONENT WITH MOBILE SIDEBAR -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <!-- Top Header -->
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3">
+                <!-- Hamburger Menu Icon (Mobile Only) -->
+                <button onclick="toggleSidebar(true)" class="lg:hidden text-2xl text-gray-800 p-1">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+    
+                <!-- Left: Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="location.href='index.html'">
+                    <img data-store-src="/adminimage/backend/general/1735488400.png"
+                         alt="Alzeena Logo" 
+                         class="h-7 md:h-12 w-auto object-contain">
+                </div>
+            </div>
+    
+            <!-- Middle: Fashion Categories (DESKTOP ONLY) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-[13px] font-black uppercase tracking-wider text-gray-800">
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Mens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Womens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Kids Fashion</a>
+            </nav>
+    
+            <!-- Right: Icons & Links -->
+            <div class="flex items-center space-x-2 md:space-x-5 text-gray-700">
+                <!-- Track Order (Hidden on Mobile) -->
+                <a href="#" class="hidden md:flex items-center gap-2 text-sm font-bold hover:text-red-600 transition">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span class="hidden xl:inline">Track Order</span>
+                </a>
+    
+                <!-- Cart Icon -->
+                <div class="relative cursor-pointer group" onclick="location.href='cart.html'">
+                    <div class="p-2 rounded-full group-hover:bg-gray-100 transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    </div>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-white shadow-sm">0</span>
+                </div>
+    
+                <!-- Account Icon (Desktop Only) -->
+                <div class="hidden md:block p-2 rounded-full hover:bg-gray-100 cursor-pointer transition">
+                    <i class="fa-regular fa-user text-xl"></i>
+                </div>
+            </div>
+        </div>
+    
+        <!-- 📱 MOBILE SIDEBAR MENU -->
+        <!-- Backdrop Overlay -->
+        <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+        
+        <!-- Sidebar Container -->
+        <div id="sidebarMenu" class="fixed top-0 left-0 h-full w-[300px] bg-white z-[70] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+            <!-- Sidebar Header (Logo & Close) -->
+            <div class="p-5 border-b flex justify-between items-center">
+                <img data-store-src="/adminimage/backend/general/1735488400.png" class="h-8">
+                <button onclick="toggleSidebar(false)" class="text-2xl text-gray-500 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+    
+            <!-- Sidebar Body (Navigation) -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Categories</h4>
+                <nav class="space-y-5">
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Mens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Womens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Kids Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <hr class="border-gray-100">
+                    <a href="#" class="flex items-center gap-3 font-bold text-gray-800">
+                        <i class="fa-solid fa-truck-fast text-red-600"></i> Track Order
+                    </a>
+                </nav>
+            </div>
+    
+            <!-- Sidebar Footer (Auth Buttons) -->
+            <div class="p-6 border-t bg-gray-50 space-y-3">
+                <button class="w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition">LOGIN</button>
+                <button class="w-full border-2 border-black text-black py-3 rounded-xl font-bold hover:bg-black hover:text-white transition">REGISTER</button>
+            </div>
+        </div>
+        <!-- Bottom Header (Search & Category Dropdown) -->
+        <div class="border-t border-gray-100 bg-gray-50/50">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex gap-3">
+                <div class="relative hidden md:block">
+                    <select class="appearance-none bg-white border border-gray-200 rounded-lg px-8 py-2 text-sm font-bold focus:ring-2 focus:ring-red-500 cursor-pointer">
+                        <option>All Categories</option>
+                        <option>Hoodie</option>
+                        <option>Jacket</option>
+                        <option>T-Shirt</option>
+                    </select>
+                    <i class="fa-solid fa-bars absolute left-3 top-3 text-xs text-red-600"></i>
+                </div>
+                <div class="relative flex-1">
+                    <input type="text" placeholder="Search for products (e.g. Black Hoodie)..." class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-red-500 transition">
+                    <button class="absolute right-3 top-2.5 text-gray-400 hover:text-red-600"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-black mb-10">Shopping Bag</h2>
+
+        <div class="grid grid-cols-1 gap-8">
+            <!-- 7️⃣ Cart Item List -->
+            <div class="bg-white p-6 rounded-3xl shadow-sm space-y-6">
+                <div class="flex flex-col sm:flex-row gap-6 border-b pb-6">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" class="w-24 h-32 object-cover rounded-2xl">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bold text-lg">Premium Cotton T-Shirt</h4>
+                            <button class="text-gray-400 hover:text-red-600"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Size: M | Color: White</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center bg-gray-50 rounded-lg px-2 border">
+                                <button class="p-2">-</button>
+                                <span class="px-4 font-bold">1</span>
+                                <button class="p-2">+</button>
+                            </div>
+                            <span class="font-black text-xl">৳850</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7️⃣ Subtotal Section -->
+                <div class="pt-4">
+                    <div class="flex justify-between text-gray-500 mb-2">
+                        <span>Subtotal</span>
+                        <span>৳850</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500 mb-4">
+                        <span>Shipping</span>
+                        <span class="text-green-600">Free</span>
+                    </div>
+                    <div class="flex justify-between text-2xl font-black border-t pt-4">
+                        <span>Total Amount</span>
+                        <span class="text-red-600">৳850</span>
+                    </div>
+                    <button class="w-full bg-red-600 text-white py-5 rounded-2xl font-bold mt-8 hover:bg-red-700 transition shadow-lg shadow-red-200">PROCEED TO CHECKOUT</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Sidebar Toggle Function
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            const body = document.body;
+    
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100', 'pointer-events-auto');
+                body.style.overflow = 'hidden'; // স্ক্রল বন্ধ করবে যখন মেনু ওপেন থাকবে
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100', 'pointer-events-auto');
+                body.style.overflow = ''; // স্ক্রল আবার চালু করবে
+            }
+        }
+    </script>
+</body>
+</html>

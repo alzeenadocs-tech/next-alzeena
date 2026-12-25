@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script defer src="/api/store-config"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzeena | Modern Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slider-img { display: none; }
+        .slider-img.active { display: block; animation: fade 0.5s ease-in-out; }
+        @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 3️⃣ HEADER COMPONENT WITH MOBILE SIDEBAR -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <!-- Top Header -->
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3">
+                <!-- Hamburger Menu Icon (Mobile Only) -->
+                <button onclick="toggleSidebar(true)" class="lg:hidden text-2xl text-gray-800 p-1">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+    
+                <!-- Left: Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="location.href='index.html'">
+                    <img data-store-src="/adminimage/backend/general/1735488400.png"
+                         alt="Alzeena Logo" 
+                         class="h-7 md:h-12 w-auto object-contain">
+                </div>
+            </div>
+    
+            <!-- Middle: Fashion Categories (DESKTOP ONLY) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-[13px] font-black uppercase tracking-wider text-gray-800">
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Mens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Womens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Kids Fashion</a>
+            </nav>
+    
+            <!-- Right: Icons & Links -->
+            <div class="flex items-center space-x-2 md:space-x-5 text-gray-700">
+                <!-- Track Order (Hidden on Mobile) -->
+                <a href="#" class="hidden md:flex items-center gap-2 text-sm font-bold hover:text-red-600 transition">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span class="hidden xl:inline">Track Order</span>
+                </a>
+    
+                <!-- Cart Icon -->
+                <div class="relative cursor-pointer group" onclick="location.href='cart.html'">
+                    <div class="p-2 rounded-full group-hover:bg-gray-100 transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    </div>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-white shadow-sm">0</span>
+                </div>
+    
+                <!-- Account Icon (Desktop Only) -->
+                <div class="hidden md:block p-2 rounded-full hover:bg-gray-100 cursor-pointer transition">
+                    <i class="fa-regular fa-user text-xl"></i>
+                </div>
+            </div>
+        </div>
+    
+        <!-- 📱 MOBILE SIDEBAR MENU -->
+        <!-- Backdrop Overlay -->
+        <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+        
+        <!-- Sidebar Container -->
+        <div id="sidebarMenu" class="fixed top-0 left-0 h-full w-[300px] bg-white z-[70] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+            <!-- Sidebar Header (Logo & Close) -->
+            <div class="p-5 border-b flex justify-between items-center">
+                <img data-store-src="/adminimage/backend/general/1735488400.png" class="h-8">
+                <button onclick="toggleSidebar(false)" class="text-2xl text-gray-500 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+    
+            <!-- Sidebar Body (Navigation) -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Categories</h4>
+                <nav class="space-y-5">
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Mens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Womens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Kids Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <hr class="border-gray-100">
+                    <a href="#" class="flex items-center gap-3 font-bold text-gray-800">
+                        <i class="fa-solid fa-truck-fast text-red-600"></i> Track Order
+                    </a>
+                </nav>
+            </div>
+    
+            <!-- Sidebar Footer (Auth Buttons) -->
+            <div class="p-6 border-t bg-gray-50 space-y-3">
+                <button class="w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition">LOGIN</button>
+                <button class="w-full border-2 border-black text-black py-3 rounded-xl font-bold hover:bg-black hover:text-white transition">REGISTER</button>
+            </div>
+        </div>
+        <!-- Bottom Header (Search & Category Dropdown) -->
+        <div class="border-t border-gray-100 bg-gray-50/50">
+            <div class="max-w-7xl mx-auto px-4 py-2 flex gap-3">
+                <div class="relative hidden md:block">
+                    <select class="appearance-none bg-white border border-gray-200 rounded-lg px-8 py-2 text-sm font-bold focus:ring-2 focus:ring-red-500 cursor-pointer">
+                        <option>All Categories</option>
+                        <option>Hoodie</option>
+                        <option>Jacket</option>
+                        <option>T-Shirt</option>
+                    </select>
+                    <i class="fa-solid fa-bars absolute left-3 top-3 text-xs text-red-600"></i>
+                </div>
+                <div class="relative flex-1">
+                    <input type="text" placeholder="Search for products (e.g. Black Hoodie)..." class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-red-500 transition">
+                    <button class="absolute right-3 top-2.5 text-gray-400 hover:text-red-600"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 py-10">
+        <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- LEFT COLUMN: Shipping & Payment -->
+            <div class="lg:col-span-7 space-y-8">
+                
+                <!-- 1. Shipping Details -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-black mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm">1</span>
+                        Shipping Information
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" required placeholder="Enter your full name" 
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" required placeholder="017XXXXXXXX" 
+                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Full Address *</label>
+                            <textarea required rows="3" placeholder="House no, Road no, Area..." 
+                                      class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Delivery Method -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-black mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm">2</span>
+                        Delivery Area
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Option 1 -->
+                        <div class="relative">
+                            <input type="radio" name="delivery" id="inside-dhaka" value="70" class="hidden" checked onchange="updateTotal()">
+                            <label for="inside-dhaka" class="flex flex-col p-4 border-2 rounded-2xl cursor-pointer hover:border-red-200 transition">
+                                <span class="font-bold text-gray-800">Inside Dhaka</span>
+                                <span class="text-red-600 font-black mt-2">৳70</span>
+                            </label>
+                        </div>
+                        <!-- Option 2 -->
+                        <div class="relative">
+                            <input type="radio" name="delivery" id="sub-dhaka" value="120" class="hidden" onchange="updateTotal()">
+                            <label for="sub-dhaka" class="flex flex-col p-4 border-2 rounded-2xl cursor-pointer hover:border-red-200 transition">
+                                <span class="font-bold text-gray-800">Dhaka Sub Area</span>
+                                <span class="text-red-600 font-black mt-2">৳120</span>
+                            </label>
+                        </div>
+                        <!-- Option 3 -->
+                        <div class="relative">
+                            <input type="radio" name="delivery" id="outside-dhaka" value="150" class="hidden" onchange="updateTotal()">
+                            <label for="outside-dhaka" class="flex flex-col p-4 border-2 rounded-2xl cursor-pointer hover:border-red-200 transition">
+                                <span class="font-bold text-gray-800">Outside Dhaka</span>
+                                <span class="text-red-600 font-black mt-2">৳150</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Payment Method -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-black mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm">3</span>
+                        Payment Method
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="relative">
+                            <input type="radio" name="payment" id="cashon" value="cash" class="hidden" checked>
+                            <label for="cashon" class="flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-hand-holding-dollar text-xl text-gray-600"></i>
+                                    <span class="font-bold text-gray-800">Cash on Delivery</span>
+                                </div>
+                                <i class="fa-solid fa-circle-check text-red-600 opacity-0 transition-opacity"></i>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <input type="radio" name="payment" id="ssl" value="ssl" class="hidden">
+                            <label for="ssl" class="flex items-center justify-between p-4 border-2 rounded-2xl cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-solid fa-credit-card text-xl text-gray-600"></i>
+                                    <span class="font-bold text-gray-800">Online Payment (SSLCommerz)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Order Summary -->
+            <div class="lg:col-span-5">
+                <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-gray-100 sticky top-28">
+                    <h3 class="text-xl font-black mb-6">Order Summary</h3>
+                    
+                    <!-- Simple Product List (Static for UI) -->
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-gray-600">Premium Cotton Tee (x1)</span>
+                            <span class="font-bold">৳850</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t pt-4 space-y-3">
+                        <div class="flex justify-between text-gray-600">
+                            <span>Subtotal</span>
+                            <span class="font-bold">৳<span id="subtotal">850</span></span>
+                        </div>
+                        <div class="flex justify-between text-gray-600">
+                            <span>Delivery Charge</span>
+                            <span class="font-bold text-red-600">+ ৳<span id="shipping-cost">70</span></span>
+                        </div>
+                        <div class="flex justify-between text-xl font-black border-t pt-4">
+                            <span>Total</span>
+                            <span class="text-red-600">৳<span id="total-amount">920</span></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-red-600 text-white py-5 rounded-2xl font-black mt-8 hover:bg-red-700 transition shadow-lg shadow-red-200 flex items-center justify-center gap-2">
+                        CONFIRM ORDER
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <p class="text-center text-xs text-gray-400 mt-4">
+                        By placing order, you agree to our <a href="#" class="underline">Terms & Conditions</a>
+                    </p>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <script>
+        function updateTotal() {
+            // Get subtotal
+            const subtotal = parseInt(document.getElementById('subtotal').innerText);
+            
+            // Get selected shipping cost
+            const deliveryOptions = document.getElementsByName('delivery');
+            let shippingCost = 0;
+            for(let option of deliveryOptions) {
+                if(option.checked) {
+                    shippingCost = parseInt(option.value);
+                    break;
+                }
+            }
+
+            // Update UI
+            document.getElementById('shipping-cost').innerText = shippingCost;
+            document.getElementById('total-amount').innerText = subtotal + shippingCost;
+        }
+
+        // Form submission demo
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Order Placed Successfully! (This is a frontend demo)');
+        });
+    </script>
+       <script>
+        // Sidebar Toggle Function
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            const body = document.body;
+    
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100', 'pointer-events-auto');
+                body.style.overflow = 'hidden'; // স্ক্রল বন্ধ করবে যখন মেনু ওপেন থাকবে
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100', 'pointer-events-auto');
+                body.style.overflow = ''; // স্ক্রল আবার চালু করবে
+            }
+        }
+    </script>
+</body>
+</html>

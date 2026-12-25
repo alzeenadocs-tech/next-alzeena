@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script defer src="/api/store-config"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzeena | Modern Fashion Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slider-img { display: none; }
+        .slider-img.active { display: block; animation: fade 0.5s ease-in-out; }
+        @keyframes fade { from { opacity: 0.4; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 3️⃣ HEADER COMPONENT WITH MOBILE SIDEBAR -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <!-- Top Header -->
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3">
+                <!-- Hamburger Menu Icon (Mobile Only) -->
+                <button onclick="toggleSidebar(true)" class="lg:hidden text-2xl text-gray-800 p-1">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+    
+                <!-- Left: Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="location.href='index.html'">
+                    <img data-store-src="/adminimage/backend/general/1735488400.png"
+                         alt="Alzeena Logo" 
+                         class="h-7 md:h-12 w-auto object-contain">
+                </div>
+            </div>
+    
+            <!-- Middle: Fashion Categories (DESKTOP ONLY) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-[13px] font-black uppercase tracking-wider text-gray-800">
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Mens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Womens Fashion</a>
+                <a href="#" class="hover:text-red-600 transition-colors duration-300">Kids Fashion</a>
+            </nav>
+    
+            <!-- Right: Icons & Links -->
+            <div class="flex items-center space-x-2 md:space-x-5 text-gray-700">
+                <!-- Track Order (Hidden on Mobile) -->
+                <a href="#" class="hidden md:flex items-center gap-2 text-sm font-bold hover:text-red-600 transition">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span class="hidden xl:inline">Track Order</span>
+                </a>
+    
+                <!-- Cart Icon -->
+                <div class="relative cursor-pointer group" onclick="location.href='cart.html'">
+                    <div class="p-2 rounded-full group-hover:bg-gray-100 transition">
+                        <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    </div>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-600 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold border-2 border-white shadow-sm">0</span>
+                </div>
+    
+                <!-- Account Icon (Desktop Only) -->
+                <div class="hidden md:block p-2 rounded-full hover:bg-gray-100 cursor-pointer transition">
+                    <i class="fa-regular fa-user text-xl"></i>
+                </div>
+            </div>
+        </div>
+    
+        <!-- 📱 MOBILE SIDEBAR MENU -->
+        <!-- Backdrop Overlay -->
+        <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+        
+        <!-- Sidebar Container -->
+        <div id="sidebarMenu" class="fixed top-0 left-0 h-full w-[300px] bg-white z-[70] transform -translate-x-full transition-transform duration-300 ease-in-out shadow-2xl flex flex-col">
+            <!-- Sidebar Header (Logo & Close) -->
+            <div class="p-5 border-b flex justify-between items-center">
+                <img data-store-src="/adminimage/backend/general/1735488400.png" class="h-8">
+                <button onclick="toggleSidebar(false)" class="text-2xl text-gray-500 hover:text-red-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+    
+            <!-- Sidebar Body (Navigation) -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <h4 class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">Categories</h4>
+                <nav class="space-y-5">
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Mens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Womens Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <a href="#" class="flex items-center justify-between font-bold text-gray-800 hover:text-red-600 transition">
+                        Kids Fashion <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                    <hr class="border-gray-100">
+                    <a href="#" class="flex items-center gap-3 font-bold text-gray-800">
+                        <i class="fa-solid fa-truck-fast text-red-600"></i> Track Order
+                    </a>
+                </nav>
+            </div>
+    
+            <!-- Sidebar Footer (Auth Buttons) -->
+            <div class="p-6 border-t bg-gray-50 space-y-3">
+                <button class="w-full bg-black text-white py-3 rounded-xl font-bold hover:bg-gray-800 transition">LOGIN</button>
+                <button class="w-full border-2 border-black text-black py-3 rounded-xl font-bold hover:bg-black hover:text-white transition">REGISTER</button>
+            </div>
+        </div>
+        <!-- Bottom Header (Search & Category Dropdown) -->
+<div class="border-t border-gray-100 bg-gray-50/50">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-col md:flex-row gap-2 md:gap-3">
+        
+        <!-- Search Bar (Mobile: Order 1, Desktop: Order 2) -->
+        <div class="relative flex-1 order-1 md:order-2">
+            <input type="text" 
+                   placeholder="Search for products (e.g. Black Hoodie)..." 
+                   class="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 md:py-2 text-sm focus:outline-none focus:border-red-500 transition shadow-sm">
+            <button class="absolute right-3 top-2.5 md:top-2 text-gray-400 hover:text-red-600">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Category Dropdown (Mobile: Order 2, Desktop: Order 1) -->
+        <div class="relative order-2 md:order-1">
+            <select class="w-full md:w-64 appearance-none bg-white border border-gray-200 rounded-lg px-10 py-2.5 md:py-2 text-sm font-bold focus:ring-2 focus:ring-red-500 cursor-pointer shadow-sm">
+                <option>All Categories</option>
+                <option>Hoodie</option>
+                <option>Jacket</option>
+                <option>T-Shirt</option>
+                <option>Pant</option>
+                <option>Shoes</option>
+            </select>
+            <!-- Category Icon (Left) -->
+            <i class="fa-solid fa-bars absolute left-4 top-3.5 md:top-3 text-xs text-red-600"></i>
+            <!-- Dropdown Arrow (Right) -->
+            <i class="fa-solid fa-chevron-down absolute right-4 top-3.5 md:top-3 text-[10px] text-gray-400"></i>
+        </div>
+
+    </div>
+</div>
+    </header>
+
+    <!-- 4️⃣ SECTION 1: HERO AREA -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Left: Slider -->
+            <div class="md:col-span-2 relative h-[300px] md:h-[450px] rounded-2xl overflow-hidden shadow-lg">
+                <div class="slider-img active h-full w-full">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=2070" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex items-center p-10">
+                        <div class="text-white">
+                            <h2 class="text-4xl font-bold mb-4">Premium Summer <br>Collection</h2>
+                            <button class="bg-white text-black px-8 py-3 rounded-full font-bold hover:bg-red-600 hover:text-white transition">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-img h-full w-full">
+                    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=2070" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <!-- Right: Promo Banner (Updated with Image) -->
+<div class="h-[300px] md:h-[450px] rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100">
+    <img data-store-src="/adminimage/backend/sliders/1767959870.jpeg"
+         alt="Special Promo" class="w-full h-full object-cover"> 
+        </section>
+
+   <!-- 🟦 SECTION 2: OUR CATEGORIES (Updated with Images) -->
+<section class="mt-16">
+    <div class="flex justify-between items-end mb-8">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+            <span class="w-2 h-8 bg-red-600 rounded-full"></span> Our Categories
+        </h2>
+    </div>
+    
+    <!-- Grid layout (4 × 2 = 8 categories) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        
+        <!-- Category 1: Hoodie -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&q=80" alt="Hoodie" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Hoodie</span>
+        </div>
+
+        <!-- Category 2: Jacket -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80" alt="Jacket" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Jacket</span>
+        </div>
+
+        <!-- Category 3: T-Shirt -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80" alt="T-Shirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">T-Shirt</span>
+        </div>
+
+        <!-- Category 4: Shirt -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87034a26cc1?w=400&q=80" alt="Shirt" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Shirt</span>
+        </div>
+
+        <!-- Category 5: Pant -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80" alt="Pant" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Pant</span>
+        </div>
+
+        <!-- Category 6: Socks -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1582966772640-310b9a47f78c?w=400&q=80" alt="Socks" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Socks</span>
+        </div>
+
+        <!-- Category 7: Shoes -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Shoes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Shoes</span>
+        </div>
+
+        <!-- Category 8: Watch -->
+        <div class="group cursor-pointer text-center">
+            <div class="relative overflow-hidden aspect-square rounded-2xl bg-gray-100 mb-3 border-2 border-transparent group-hover:border-red-600 transition-all duration-300">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&q=80" alt="Watch" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute inset-0 bg-black/5 group-hover:bg-transparent transition"></div>
+            </div>
+            <span class="font-bold text-gray-800 group-hover:text-red-600 transition">Watch</span>
+        </div>
+
+    </div>
+</section>
+
+        <!-- 🟦 SECTION 3 & 4: PRODUCT GRID (Added More Products) -->
+<section class="mt-16">
+    <div class="flex justify-between items-end mb-8">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+            <span class="w-2 h-8 bg-red-600 rounded-full"></span> New Arrivals
+        </h2>
+        <a href="#" class="text-red-600 font-semibold hover:underline">View All</a>
+    </div>
+    
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        
+        <!-- Product 1: Premium Tee -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">NEW</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Premium White Cotton Tee</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳850</span>
+                    <span class="text-gray-400 text-xs line-through">৳1200</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(1)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 2: Denim Jacket -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-black text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Sale</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Urban Blue Denim Jacket</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳2,100</span>
+                    <span class="text-gray-400 text-xs line-through">৳2,800</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(2)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 3: Black Hoodie -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">HOT</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Oversized Winter Hoodie</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳1,450</span>
+                    <span class="text-gray-400 text-xs line-through">৳1,900</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(3)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 4: Leather Watch -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold px-2 py-1 rounded">NEW</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Classic Brown Leather Watch</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳3,200</span>
+                    <span class="text-gray-400 text-xs line-through">৳4,500</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(4)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 5: Slim Fit Pant -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Formal Slim Fit Chino Pant</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳1,250</span>
+                    <span class="text-gray-400 text-xs line-through">৳1,650</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(5)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 6: Casual Shirt -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87034a26cc1?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Organic</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Men's Casual Linen Shirt</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳1,100</span>
+                    <span class="text-gray-400 text-xs line-through">৳1,550</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(6)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 7: Sneakers -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">NEW</span>
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Sporty Red Performance Sneakers</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳2,800</span>
+                    <span class="text-gray-400 text-xs line-through">৳3,500</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(7)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product 8: Socks Pack -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 group transition-all hover:shadow-md">
+            <div class="relative overflow-hidden aspect-[3/4] cursor-pointer" onclick="location.href='product.html'">
+                <img src="https://images.unsplash.com/photo-1582966772640-310b9a47f78c?w=500" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+            </div>
+            <div class="p-4">
+                <h3 class="text-sm font-semibold text-gray-800 truncate">Cotton Crew Socks (3 Pair Pack)</h3>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="text-red-600 font-bold">৳350</span>
+                    <span class="text-gray-400 text-xs line-through">৳500</span>
+                </div>
+                <div class="mt-4 flex flex-col gap-2">
+                    <button onclick="addToCart(8)" class="w-full py-2 text-[11px] border border-black rounded-lg font-bold hover:bg-black hover:text-white transition uppercase">Add to Cart</button>
+                    <button class="w-full py-2 text-[11px] bg-red-600 text-white rounded-lg font-bold hover:bg-red-700 transition uppercase">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🟦 SECTION 4: LOAD MORE / PAGINATION (Frontend UI Only) -->
+    <div class="mt-12 flex justify-center">
+        <button class="px-10 py-3 border-2 border-gray-900 font-black text-sm tracking-widest hover:bg-gray-900 hover:text-white transition-all duration-300 rounded-full">
+            LOAD MORE PRODUCTS
+        </button>
+    </div>
+</section>
+    </main>
+
+    <!-- 8️⃣ FOOTER COMPONENT -->
+    <footer class="bg-gray-900 text-white mt-20 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div>
+                <h4 class="text-2xl font-black mb-6">ALZEENA</h4>
+                <p class="text-gray-400 text-sm leading-relaxed">The best fashion destination for men and women. We focus on quality, comfort, and style.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-wider">Quick Links</h4>
+                <ul class="text-gray-400 space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-red-500">Shop All</a></li>
+                    <li><a href="#" class="hover:text-red-500">Offers</a></li>
+                    <li><a href="#" class="hover:text-red-500">About Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-wider">Customer Care</h4>
+                <ul class="text-gray-400 space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-red-500">Shipping Policy</a></li>
+                    <li><a href="#" class="hover:text-red-500">Return & Refund</a></li>
+                    <li><a href="#" class="hover:text-red-500">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 uppercase tracking-wider">Follow Us</h4>
+                <div class="flex gap-4 text-xl">
+                    <i class="fa-brands fa-facebook hover:text-blue-500 cursor-pointer"></i>
+                    <i class="fa-brands fa-instagram hover:text-pink-500 cursor-pointer"></i>
+                    <i class="fa-brands fa-whatsapp hover:text-green-500 cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-xs">
+            © 2024 ALZEENA - Developed with ❤️
+        </div>
+    </footer>
+
+    <!-- JavaScript For Slider and Cart functionality -->
+    <script>
+        // Hero Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-img');
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 3000);
+
+        // Simple Cart Notification
+        let cartTotal = 0;
+        function addToCart(id) {
+            cartTotal++;
+            document.getElementById('cart-count').innerText = cartTotal;
+            alert("Added to Cart successfully!");
+        }
+    </script>
+       <script>
+        // Sidebar Toggle Function
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById('sidebarMenu');
+            const overlay = document.getElementById('sidebarOverlay');
+            const body = document.body;
+    
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100', 'pointer-events-auto');
+                body.style.overflow = 'hidden'; // স্ক্রল বন্ধ করবে যখন মেনু ওপেন থাকবে
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100', 'pointer-events-auto');
+                body.style.overflow = ''; // স্ক্রল আবার চালু করবে
+            }
+        }
+    </script>
+</body>
+</html>

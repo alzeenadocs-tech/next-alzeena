@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ধন্যবাদ! অর্ডার সফল — Alzeena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #6d28d9;
+      --brand-dark: #4c1d95;
+      --brand-light: #ede9fe;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red: #dc2626;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-400: #9ca3af;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: #f3f0ff;
+      color: var(--gray-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── TOP HEADER ── */
+    .top-header {
+      background: linear-gradient(90deg, #1e1b4b 0%, #312e81 40%, #4c1d95 100%);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--accent);
+    }
+    .top-header .brand {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+    .top-header .brand span { color: var(--accent); }
+    .top-header .header-badge {
+      font-size: 11px;
+      background: rgba(245,158,11,0.15);
+      border: 1px solid rgba(245,158,11,0.4);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ── HERO SUCCESS BAND ── */
+    .success-hero {
+      background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);
+      padding: 36px 20px 28px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .success-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.12) 0%, transparent 60%);
+    }
+    /* Confetti dots */
+    .confetti-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .success-icon-wrap {
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.15);
+      border: 3px solid rgba(255,255,255,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 38px;
+      animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+      position: relative;
+      z-index: 2;
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-hero h1 {
+      font-size: clamp(20px, 5.5vw, 28px);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 2;
+      animation: slide-up 0.5s 0.2s both;
+    }
+    .success-hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.88);
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 2;
+      animation: slide-up 0.5s 0.3s both;
+    }
+    @keyframes slide-up {
+      0% { transform: translateY(16px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .order-num-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-top: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+      animation: slide-up 0.5s 0.4s both;
+    }
+
+    /* ── LUCKY DRAW COUPON STICKER ── */
+    .coupon-section {
+      background: linear-gradient(160deg, #0f0826 0%, #2d1065 50%, #4c1d95 100%);
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .coupon-section-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .coupon-sticker {
+      max-width: 360px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 3px var(--accent);
+    }
+    .sticker-top-band {
+      background: linear-gradient(90deg, #1e0a4e 0%, #4c1d95 60%, #7c3aed 100%);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--accent);
+    }
+    .sticker-logo { height: 28px; object-fit: contain; display: block; }
+    .sticker-top-right { text-align: right; }
+    .sticker-serial-label {
+      display: block;
+      font-size: 8px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .sticker-serial {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+    }
+    .sticker-divider {
+      background: var(--accent);
+      padding: 5px 10px;
+      text-align: center;
+    }
+    .sticker-divider-text {
+      font-size: 9px;
+      font-weight: 800;
+      color: #1c0a00;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-family: 'Rajdhani', sans-serif;
+    }
+    .sticker-body {
+      padding: 18px 20px 14px;
+      background: #fff;
+      position: relative;
+    }
+    .sticker-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(109,40,217,0.04) 1px, transparent 1px);
+      background-size: 14px 14px;
+      pointer-events: none;
+    }
+    .sticker-headline {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      margin-bottom: 2px;
+      position: relative;
+    }
+    .sticker-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .sticker-code-wrap {
+      background: linear-gradient(135deg, #1e0a4e, #4c1d95);
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .sticker-code-wrap::before {
+      content: '🏆';
+      position: absolute;
+      font-size: 60px;
+      opacity: 0.06;
+      right: -5px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .sticker-code-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+    }
+    .sticker-code {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .sticker-code-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .sticker-code-dots span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+    }
+    .sticker-bikes { font-size: 20px; margin-bottom: 4px; position: relative; }
+    .sticker-tagline { font-size: 11px; color: var(--gray-600); position: relative; }
+    .sticker-footer {
+      background: #f3f0ff;
+      border-top: 1.5px dashed rgba(109,40,217,0.2);
+      padding: 8px 16px;
+      font-size: 10px;
+      color: var(--brand);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+    .sticker-footer-sep { opacity: 0.3; }
+    .coupon-actions { margin-top: 16px; }
+    .coupon-print-btn {
+      background: var(--accent);
+      color: #1c0a00;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Hind Siliguri', sans-serif;
+      box-shadow: 0 4px 16px rgba(245,158,11,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .coupon-print-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(245,158,11,0.55); }
+    .coupon-note { margin-top: 10px; font-size: 11px; color: rgba(255,255,255,0.6); }
+
+    /* ── MAIN CONTENT ── */
+    .page-body {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* ── CARD BASE ── */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(109,40,217,0.08);
+      padding: 20px;
+      margin-bottom: 16px;
+      animation: slide-up 0.4s both;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--gray-100);
+    }
+
+    /* ── INVOICE HEADER ── */
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+    .invoice-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+    .invoice-header .inv-meta {
+      text-align: right;
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .status-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 10px;
+    }
+    .print-btn {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Hind Siliguri', sans-serif;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+    .print-btn:hover { background: var(--brand); color: #fff; }
+
+    /* ── CUSTOMER & DELIVERY INFO ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 0;
+    }
+    @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-block h4 { font-size: 12px; font-weight: 700; color: var(--gray-600); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .info-block p { font-size: 13px; color: var(--gray-800); line-height: 1.8; }
+
+    /* ── ORDER ITEMS ── */
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: var(--gray-50);
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .order-item:last-child { margin-bottom: 0; }
+    .item-img {
+      width: 70px; height: 70px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .item-info { flex: 1; }
+    .item-info h4 { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 4px; }
+    .item-info p { font-size: 12px; color: var(--gray-600); line-height: 1.6; }
+    .item-price { text-align: right; flex-shrink: 0; }
+    .item-price .cur { font-size: 16px; font-weight: 700; color: var(--brand); }
+    .item-price .old { font-size: 11px; color: var(--gray-400); text-decoration: line-through; display: block; }
+    .item-price .each { font-size: 10px; color: var(--gray-500, #6b7280); }
+
+    /* ── ORDER TOTALS ── */
+    .totals-section { border-top: 1.5px solid var(--gray-100); padding-top: 14px; margin-top: 4px; }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-bottom: 8px;
+    }
+    .total-row.grand {
+      border-top: 1.5px solid var(--gray-200);
+      padding-top: 12px;
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 0;
+    }
+
+    /* ── DELIVERY STEPS ── */
+    .steps-track {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      position: relative;
+      padding: 4px 0;
+    }
+    .step-track-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .step-track-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 60%;
+      right: -40%;
+      height: 2px;
+      background: var(--gray-200);
+    }
+    .step-track-item.done:not(:last-child)::after { background: var(--green); }
+    .step-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--gray-200);
+      color: var(--gray-400);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-track-item.done .step-icon {
+      background: var(--green);
+      color: #fff;
+    }
+    .step-track-item.active .step-icon {
+      background: var(--accent);
+      color: #1c0a00;
+      animation: pulse-step 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse-step {
+      0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(245,158,11,0); }
+    }
+    .step-lbl { font-size: 10px; color: var(--gray-600); line-height: 1.3; font-weight: 600; }
+    .step-track-item.done .step-lbl { color: var(--green); }
+    .step-track-item.active .step-lbl { color: var(--accent-dark); }
+
+    /* ── CTA BUTTONS ── */
+    .cta-group { display: flex; flex-direction: column; gap: 10px; }
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: 'Hind Siliguri', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cta-btn:hover { transform: translateY(-1px); }
+    .cta-wa { background: #16a34a; color: #fff; box-shadow: 0 4px 14px rgba(22,163,74,0.3); }
+    .cta-wa:hover { box-shadow: 0 6px 20px rgba(22,163,74,0.45); }
+    .cta-shop { background: linear-gradient(90deg, var(--brand), #9333ea); color: #fff; box-shadow: 0 4px 14px rgba(109,40,217,0.3); }
+    .cta-home { background: var(--gray-100); color: var(--gray-700); }
+    .cta-home:hover { background: var(--gray-200); }
+
+    /* ── COUPON DELIVERY NOTE ── */
+    .coupon-delivery-note {
+      display: inline-block;
+      background: rgba(245,158,11,0.12);
+      border: 1.5px solid rgba(245,158,11,0.35);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 50px;
+      margin-top: 4px;
+    }
+
+    /* ── FACEBOOK FOLLOW SECTION ── */
+    .fb-follow-section {
+      background: linear-gradient(160deg, #0a1628 0%, #0d2137 50%, #1a3a5c 100%);
+      padding: 20px 16px 24px;
+      text-align: center;
+      border-bottom: 3px solid #1877F2;
+      position: relative;
+      overflow: hidden;
+    }
+    .fb-follow-section::before {
+      content: 'f';
+      position: absolute;
+      font-size: 180px;
+      font-weight: 900;
+      color: rgba(24,119,242,0.05);
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: Arial, sans-serif;
+      line-height: 1;
+    }
+    .fb-follow-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(24,119,242,0.1);
+      border: 1.5px solid rgba(24,119,242,0.3);
+      border-radius: 14px;
+      padding: 14px 16px;
+      max-width: 400px;
+      margin: 0 auto 16px;
+      text-align: left;
+      position: relative;
+    }
+    .fb-icon-wrap {
+      width: 52px; height: 52px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(24,119,242,0.3);
+    }
+    .fb-text { flex: 1; }
+    .fb-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .fb-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.4;
+    }
+    .fb-follow-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #1877F2;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: 'Hind Siliguri', sans-serif;
+      box-shadow: 0 6px 24px rgba(24,119,242,0.45);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+      position: relative;
+      animation: fb-pulse 2s ease-in-out infinite;
+    }
+    @keyframes fb-pulse {
+      0%,100% { box-shadow: 0 6px 24px rgba(24,119,242,0.45); }
+      50% { box-shadow: 0 6px 32px rgba(24,119,242,0.75), 0 0 0 6px rgba(24,119,242,0.15); }
+    }
+    .fb-follow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: #1565c0;
+      animation: none;
+    }
+    .fb-follow-btn.followed {
+      background: var(--green);
+      animation: none;
+      box-shadow: 0 6px 24px rgba(22,163,74,0.4);
+    }
+    .fb-plugin-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 16px auto 10px;
+      min-height: 130px;
+      width: 100%;
+    }
+    .fb-plugin-wrap iframe {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .fb-fallback-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+      text-decoration: underline;
+    }
+    .fb-fallback-link:hover { color: rgba(255,255,255,0.8); }
+
+    /* ── GIVEAWAY REMINDER ── */
+    .giveaway-reminder {
+      background: linear-gradient(135deg, #1e0a4e, #6d28d9);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .giveaway-reminder::before {
+      content: '🏍';
+      position: absolute;
+      font-size: 80px;
+      opacity: 0.06;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .giveaway-reminder h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .giveaway-reminder h3 span { color: var(--accent); }
+    .giveaway-reminder p { font-size: 12px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .top-header { display: none; }
+      .success-hero { background: #f0fdf4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .coupon-section { background: #ede9fe !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sticker-top-band { background: #4c1d95 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sticker-divider { background: #f59e0b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sticker-code-wrap { background: #1e0a4e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="top-header no-print">
+    <img src="https://alzeena-media.s3.ap-south-1.amazonaws.com/pages/3/alzeena-menz-20260217200730-kNnS9SSn.webp" alt="Alzeena" style="height:36px;object-fit:contain;display:block;">
+    <div class="header-badge">🛒 অর্ডার কনফার্মড</div>
+  </div>
+
+  <!-- SUCCESS HERO -->
+  <div class="success-hero">
+    <div class="confetti-wrap" id="confettiWrap"></div>
+    <div class="success-icon-wrap">🎉</div>
+    <h1>ধন্যবাদ! অর্ডার সফল হয়েছে</h1>
+    <p>আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে এবং প্রক্রিয়াধীন রয়েছে।</p>
+    <p>আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব এবং পণ্য ডেলিভারি করব।</p>
+    <div class="order-num-pill" id="orderNumPill">অর্ডার আইডি #279610</div>
+  </div>
+
+  <!-- LUCKY DRAW COUPON STICKER -->
+  <div class="coupon-section">
+    <div class="coupon-section-label no-print">🎯 আপনার Lucky Draw কুপন — পণ্যের সাথে স্টিকার হিসেবে পাঠানো হবে</div>
+    <div class="coupon-actions no-print">
+      <p class="coupon-delivery-note">📦 প্রোডাক্ট রিসিভ করলে তার মধ্যে কুপন কার্ড পাবেন</p>
+    </div>
+  </div>
+
+  <!-- FACEBOOK FOLLOW SECTION -->
+  <div class="fb-follow-section no-print">
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+      src="https://connect.facebook.net/bn_IN/sdk.js#xfbml=1&version=v19.0">
+    </script>
+
+    <div class="fb-follow-card">
+      <div class="fb-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <div class="fb-text">
+        <div class="fb-title">🎯 Lucky Draw-এ অংশ নিতে আমাদের Page ফলো করুন!</div>
+        <div class="fb-sub">ড্র-র ফলাফল Facebook Page-এ দেওয়া হবে — এখনই Like করুন</div>
+      </div>
+    </div>
+
+    <!-- Official Facebook Like Button Plugin -->
+    <div class="fb-plugin-wrap">
+      <div class="fb-page"
+        data-href="https://www.facebook.com/alzeenamenz"
+        data-tabs=""
+        data-width="340"
+        data-height="130"
+        data-small-header="false"
+        data-adapt-container-width="true"
+        data-hide-cover="false"
+        data-show-facepile="false">
+      </div>
+    </div>
+
+    <!-- Fallback direct link if SDK doesn't load -->
+    <a href="https://www.facebook.com/alzeenamenz" target="_blank" class="fb-fallback-link">
+      অথবা সরাসরি Page-এ যান →
+    </a>
+  </div>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- GIVEAWAY REMINDER -->
+    <div class="giveaway-reminder no-print">
+      <h3>🏍 কুপন কার্ড প্রোডাক্টের সাথে পাঠানো হবে</h3>
+      <p>Lucky Draw-এর ফলাফল ঘোষণার সময় কার্ডের নম্বরটি লাগবে। Alzeena-র Facebook Page ফলো করে রাখুন।</p>
+    </div>
+
+    <!-- INVOICE CARD -->
+    <div class="card" style="animation-delay:0.1s">
+      <div class="invoice-header">
+        <div>
+          <h2>অর্ডার ইনভয়েস</h2>
+          <p style="font-size:13px;color:var(--gray-600)" id="invoiceOrderNum">Order #279610</p>
+        </div>
+        <div class="inv-meta">
+          <p id="invoiceDate">Date: —</p>
+          <span class="status-badge">✅ Confirmed</span><br>
+          <button class="print-btn no-print" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER + DELIVERY INFO -->
+    <div class="card" style="animation-delay:0.15s">
+      <div class="card-title">👤 ক্রেতার তথ্য</div>
+      <div class="info-grid">
+        <div class="info-block">
+          <h4>ব্যক্তিগত তথ্য</h4>
+          <p id="customerName">📝 —</p>
+          <p id="customerPhone">📱 —</p>
+          <p id="customerAddress">📍 —</p>
+        </div>
+        <div class="info-block">
+          <h4>ডেলিভারি তথ্য</h4>
+          <p id="deliveryArea">এলাকা: —</p>
+          <p id="deliveryCharge">ডেলিভারি চার্জ: —</p>
+          <p style="font-size:12px;color:var(--green);font-weight:600;margin-top:4px">🚚 ৪৮ ঘণ্টার মধ্যে ডেলিভারি</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER ITEMS -->
+    <div class="card" style="animation-delay:0.2s">
+      <div class="card-title">📦 অর্ডার পণ্য</div>
+      <div id="orderItemsList">
+        <!-- filled by JS -->
+      </div>
+      <div class="totals-section">
+        <div class="total-row"><span>সাবটোটাল</span><span id="totalSubtotal">—</span></div>
+        <div class="total-row"><span>ডেলিভারি চার্জ</span><span id="totalDelivery">—</span></div>
+        <div class="total-row grand"><span>মোট</span><span id="totalGrand">—</span></div>
+      </div>
+    </div>
+    <!-- CTA BUTTONS -->
+    <div class="cta-group no-print" style="margin-bottom:16px">
+      <a id="waShareBtn" href="https://wa.me/8801701086600" target="_blank" class="cta-btn cta-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp-এ অর্ডার শেয়ার করুন
+      </a>
+      <a href="javascript:history.back()" class="cta-btn cta-shop">🛍️ কেনাকাটা চালিয়ে যান</a>
+      <a href="/" class="cta-btn cta-home">🏠 হোমপেজে ফিরে যান</a>
+    </div>
+
+  </div><!-- /page-body -->
+
+  <script>
+    // ── Parse order data from URL params OR sessionStorage ──
+    function getParam(key) {
+      const p = new URLSearchParams(window.location.search);
+      return p.get(key) || sessionStorage.getItem('order_' + key) || null;
+    }
+
+    // Sample product images map
+    const productImages = {
+      'black':  'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/black-20260209113007-6E8EjBkO.webp',
+      'white':  'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/white-20260209113014-a32VPgXR.webp',
+      'maroon': 'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/maroon-20260209113020-25EuC4wJ.webp',
+      'olive':  'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/olive-20260209113026-6G2JGPSj.webp',
+      'brown':  'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/brown-20260209113032-Qyj9IqKD.webp',
+    };
+
+    function getImg(name) {
+      const lower = (name || '').toLowerCase();
+      for (const key in productImages) {
+        if (lower.includes(key)) return productImages[key];
+      }
+      return 'https://alzeena-media.s3.ap-south-1.amazonaws.com/products/black-20260209113007-6E8EjBkO.webp';
+    }
+
+    // ── Generate Order Number ──
+    const orderNum = getParam('order') || ('ALZ-' + Math.floor(100000 + Math.random() * 900000));
+    document.getElementById('orderNumPill').textContent = 'অর্ডার আইডি #' + orderNum;
+    document.getElementById('invoiceOrderNum').textContent = 'অর্ডার আইডি #' + orderNum;
+
+    // ── Date ──
+    document.getElementById('invoiceDate').textContent = 'Date: ' + new Date().toLocaleDateString('bn-BD');
+
+    // ── Facebook Follow Tracking ──
+    function markFollowed(btn) {
+      setTimeout(() => {
+        btn.classList.add('followed');
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg> ✅ ফলো করা হয়েছে!';
+        document.getElementById('fbFollowedMsg').classList.add('show');
+      }, 1500);
+    }
+
+
+    // ── Customer Info ──
+    const name = getParam('name') || '—';
+    const phone = getParam('phone') || '—';
+    const address = getParam('address') || '—';
+    const deliveryLabel = getParam('delivery_label') || 'Outside Dhaka';
+    const deliveryCharge = getParam('delivery_charge') || '150';
+
+    document.getElementById('customerName').textContent = '📝 ' + name;
+    document.getElementById('customerPhone').textContent = '📱 ' + phone;
+    document.getElementById('customerAddress').textContent = '📍 ' + address;
+    document.getElementById('deliveryArea').textContent = 'এলাকা: ' + deliveryLabel;
+    document.getElementById('deliveryCharge').textContent = 'ডেলিভারি চার্জ: ৳' + deliveryCharge;
+
+    // ── Order Items from sessionStorage ──
+    let items = [];
+    try {
+      items = JSON.parse(sessionStorage.getItem('order_items') || '[]');
+    } catch(e) {}
+
+    // Fallback demo item if none
+    if (!items.length) {
+      items = [{ name: 'APL15 Dropped Shoulder Polo', size: 'M', qty: 1, price: 890, img: '' }];
+    }
+
+    let subtotal = 0;
+    const listEl = document.getElementById('orderItemsList');
+    items.forEach(item => {
+      const lineTotal = item.price * item.qty;
+      subtotal += lineTotal;
+      const img = item.img || getImg(item.name);
+      listEl.innerHTML += `
+        <div class="order-item">
+          <img class="item-img" src="${img}" alt="${item.name}" onerror="this.src='https://alzeena-media.s3.ap-south-1.amazonaws.com/products/black-20260209113007-6E8EjBkO.webp'">
+          <div class="item-info">
+            <h4>${item.name}</h4>
+            <p>Size: ${item.size || '—'}</p>
+            <p>পরিমাণ: ${item.qty}</p>
+          </div>
+          <div class="item-price">
+            <span class="cur">৳${lineTotal.toLocaleString('bn-BD')}</span>
+            <span class="each">৳${item.price} প্রতিটি</span>
+          </div>
+        </div>`;
+    });
+
+    const dc = parseInt(deliveryCharge) || 150;
+    const grand = subtotal + dc;
+    document.getElementById('totalSubtotal').textContent = '৳' + subtotal.toLocaleString('bn-BD');
+    document.getElementById('totalDelivery').textContent = '৳' + dc;
+    document.getElementById('totalGrand').textContent = '৳' + grand.toLocaleString('bn-BD');
+
+    // ── WhatsApp share ──
+    const msg = encodeURIComponent(
+      '🛒 অর্ডার কনফার্মেশন\n' +
+      '━━━━━━━━━━━━━\n' +
+      '📋 Order: #' + orderNum + '\n' +
+      '👤 নাম: ' + name + '\n' +
+      '📱 মোবাইল: ' + phone + '\n' +
+      '📍 ঠিকানা: ' + address + '\n' +
+      '🚚 ডেলিভারি: ' + deliveryLabel + ' (৳' + dc + ')\n' +
+      '💰 মোট: ৳' + grand + '\n'
+    );
+    document.getElementById('waShareBtn').href = 'https://wa.me/8801701086600?text=' + msg;
+
+    // ── Confetti ──
+    const colors = ['#f59e0b','#6d28d9','#10b981','#ec4899','#3b82f6','#fff'];
+    const wrap = document.getElementById('confettiWrap');
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'confetti-dot';
+      dot.style.cssText = `
+        left: ${Math.random()*100}%;
+        background: ${colors[Math.floor(Math.random()*colors.length)]};
+        width: ${4 + Math.random()*7}px;
+        height: ${4 + Math.random()*7}px;
+        animation-duration: ${2 + Math.random()*3}s;
+        animation-delay: ${Math.random()*2}s;
+        border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      `;
+      wrap.appendChild(dot);
+    }
+  </script>
+</body>
+</html>

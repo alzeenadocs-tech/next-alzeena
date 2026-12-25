@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-rgb));
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Add a pause on hover */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-in-out;
+}
+
+/* Route change loader (top progress bar) */
+@keyframes routeLoadingBar {
+  0% {
+    transform: translateX(-120%) scaleX(0.3);
+  }
+  50% {
+    transform: translateX(-10%) scaleX(0.7);
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.3);
+  }
+}
+
+.route-loading-bar {
+  transform-origin: left;
+  animation: routeLoadingBar 1.05s ease-in-out infinite;
+}
+
+@layer components {
+  /* Custom styles for product images */
+  .product-image {
+    @apply transition-transform duration-600 ease-in-out;
+  }
+
+  .product-image:hover {
+    @apply transform scale-105;
+  }
+
+  /* Custom styles for buttons */
+  .btn-primary {
+    @apply bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-900 text-white py-2 px-4 rounded-md hover:bg-gray-800 transition-colors;
+  }
+
+  /* Custom styles for input fields */
+  .input-field {
+    @apply border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+  }
+
+  /* Custom styles for product cards */
+  .product-card {
+    @apply border rounded-lg overflow-hidden hover:shadow-lg transition-shadow;
+  }
+
+  /* Custom styles for price display */
+  .price {
+    @apply text-lg font-bold text-gray-900;
+  }
+
+  .old-price {
+    @apply text-sm text-gray-500 line-through;
+  }
+
+  /* Custom styles for size buttons */
+  .size-button {
+    @apply px-4 py-2 border rounded-md transition-colors;
+  }
+
+  .size-button.selected {
+    @apply border-blue-500 bg-blue-50 text-blue-700;
+  }
+
+  .size-button:not(.selected) {
+    @apply border-gray-300 hover:border-gray-400;
+  }
+}
+
+/* Print styles for invoice */
+@media print {
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  
+  .print\:hidden {
+    display: none !important;
+  }
+  
+  .bg-gray-50 {
+    background-color: #f9fafb !important;
+  }
+  
+  .shadow-lg,
+  .shadow-2xl {
+    box-shadow: none !important;
+  }
+  
+  #invoice {
+    page-break-inside: avoid;
+  }
+}
