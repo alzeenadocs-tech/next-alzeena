@@ -32,6 +32,10 @@ declare global {
   }
 }
 
+// Pixel tracking functions
+const trackPurchase = (value: number, currency: string = "BDT", contentIds?: string[]) => {
+  // Meta Purchase is sent server-side via the Conversions API (backend: Settings > Marketing).
+  // Browser Purchase disabled to avoid double-counting.
   
   // TikTok Pixel
   if (typeof window !== "undefined" && window.ttq) {
