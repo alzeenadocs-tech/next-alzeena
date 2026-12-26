@@ -6,8 +6,8 @@ import ProductDetails from "../../components/ProductDetails";
 import ProductGallery from "../../components/ProductGallery";
 import ProductTabs from "../../components/ProductTabs";
 import { getApiUrl, getImageUrl } from "../../config/api";
-import { buildGtmItemFromProduct, pushViewItemEvent } from "../../utils/gtm";
 import { ACTIVE_META_PIXEL } from "../../config/slider";
+import { buildGtmItemFromProduct, pushViewItemEvent } from "../../utils/gtm";
 
 interface Size {
   id: number;
@@ -126,7 +126,7 @@ export default function ProductPage() {
       index: 0,
     });
     pushViewItemEvent([item], item.price);
-        // Facebook ViewContent (browser). Purchase is server-side (Conversions API).
+    // Facebook ViewContent (browser). Purchase is server-side (Conversions API).
     if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
       window.fbq("track", "ViewContent", {
         content_ids: [String(viewedProduct.id)],
@@ -135,6 +135,7 @@ export default function ProductPage() {
         currency: "BDT",
       });
     }
+
   }, [productData?.product]);
 
   if (loading) {
