@@ -132,6 +132,16 @@ export default function PromotionPage() {
       index: 0,
     });
     pushViewItemEvent([item], price);
+        // Facebook ViewContent (browser). Purchase is server-side (Conversions API).
+    if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
+      const contentId = (firstProduct as any).id ?? (firstProduct as any).product_id;
+      window.fbq("track", "ViewContent", {
+        content_ids: contentId ? [String(contentId)] : [],
+        content_type: "product",
+        value: price,
+        currency: "BDT",
+      });
+    }
   }, [data, slug]);
 
   useEffect(() => {
