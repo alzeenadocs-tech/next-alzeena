@@ -173,14 +173,8 @@ function buildOrderItems(
 }
 
 function trackPurchase(value: number, contentIds: string[]) {
-  if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
-    window.fbq("track", "Purchase", {
-      value,
-      currency: "BDT",
-      content_ids: contentIds,
-    });
-  }
-
+  // Meta Purchase is sent server-side via the Conversions API (backend: Settings > Marketing).
+  // Browser Purchase disabled to avoid double-counting.
   if (typeof window !== "undefined" && window.ttq) {
     window.ttq.track("Purchase", {
       value,
