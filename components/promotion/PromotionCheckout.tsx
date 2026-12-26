@@ -32,16 +32,6 @@ declare global {
   }
 }
 
-// Pixel tracking functions
-const trackPurchase = (value: number, currency: string = "BDT", contentIds?: string[]) => {
-  // Facebook Pixel - Only track if Meta Pixel is active
-  if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
-    window.fbq("track", "Purchase", {
-      value: value,
-      currency: currency,
-      content_ids: contentIds,
-    });
-  }
   
   // TikTok Pixel
   if (typeof window !== "undefined" && window.ttq) {
