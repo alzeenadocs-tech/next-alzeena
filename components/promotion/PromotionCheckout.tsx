@@ -544,6 +544,8 @@ export default function PromotionCheckout({
         ? { seller_id: SELLER_ID }
         : {}),
       order_additional: {
+        fbp: (document.cookie.match(/(?:^|; )_fbp=([^;]*)/)?.[1] || null),
+        fbc: (document.cookie.match(/(?:^|; )_fbc=([^;]*)/)?.[1] || null),
         name: customerName,
         phone: phoneDigits,
         address: customerAddress,
