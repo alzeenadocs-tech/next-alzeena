@@ -31,9 +31,7 @@ declare global {
 // The script injection below uses the runtime check
 const trackPageView = () => {
   // Facebook Pixel - Only track if Meta Pixel is active
-  if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
-    window.fbq("track", "PageView");
-  }
+  
   
   // TikTok Pixel
   if (typeof window !== "undefined" && window.ttq) {
