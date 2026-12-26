@@ -37,6 +37,15 @@ export default function MetaPixel() {
     return null;
   }
 
+  // Optional test event code (build-time env NEXT_PUBLIC_FB_TEST_EVENT_CODE).
+  // When set, browser events (PageView/ViewContent) go to Meta Test Events
+  // tab for verification. Remove the env var and rebuild after testing —
+  // test events do not count toward ads optimization.
+  const testEventCode = (process.env.NEXT_PUBLIC_FB_TEST_EVENT_CODE || "").trim();
+  const fbqInitCall = testEventCode
+    ? "fbq('init', '" + pixelId + "', { test_event_code: '" + testEventCode + "' });"
+    : "fbq('init', '" + pixelId + "');";
+
   useEffect(() => {
     // Track page view when route changes
     if (typeof window !== "undefined" && window.fbq) {
@@ -59,7 +68,7 @@ export default function MetaPixel() {
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${pixelId}');
+            ${fbqInitCall}
             fbq('track', 'PageView');
           `,
         }}
