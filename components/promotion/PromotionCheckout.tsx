@@ -658,6 +658,8 @@ export default function PromotionCheckout({
         count: cart.reduce((sum, item) => sum + item.quantity, 0),
         order_details: orderDetails,
         order_additional: {
+          fbp: (document.cookie.match(/(?:^|; )_fbp=([^;]*)/)?.[1] || null),
+          fbc: (document.cookie.match(/(?:^|; )_fbc=([^;]*)/)?.[1] || null),
           name: customer.name,
           phone: phoneDigits,
           address: customer.address,
