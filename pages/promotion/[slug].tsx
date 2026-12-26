@@ -31,7 +31,9 @@ declare global {
 // The script injection below uses the runtime check
 const trackPageView = () => {
   // Facebook Pixel - Only track if Meta Pixel is active
-  
+  if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
+    window.fbq("track", "PageView");
+  }
   
   // TikTok Pixel
   if (typeof window !== "undefined" && window.ttq) {
@@ -40,14 +42,8 @@ const trackPageView = () => {
 };
 
 const trackPurchase = (value: number, currency: string = "BDT", contentId?: string) => {
-  // Facebook Pixel - Only track if Meta Pixel is active
-  if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
-    window.fbq("track", "Purchase", {
-      value: value,
-      currency: currency,
-      content_ids: contentId ? [contentId] : undefined,
-    });
-  }
+  // Meta Purchase is sent server-side via the Conversions API (backend: Settings > Marketing).
+  // Browser Purchase disabled to avoid double-counting.
   
   // TikTok Pixel
   if (typeof window !== "undefined" && window.ttq) {
@@ -132,7 +128,7 @@ export default function PromotionPage() {
       index: 0,
     });
     pushViewItemEvent([item], price);
-        // Facebook ViewContent (browser). Purchase is server-side (Conversions API).
+    // Facebook ViewContent (browser). Purchase is server-side (Conversions API).
     if (ACTIVE_META_PIXEL && typeof window !== "undefined" && window.fbq) {
       const contentId = (firstProduct as any).id ?? (firstProduct as any).product_id;
       window.fbq("track", "ViewContent", {
@@ -142,6 +138,7 @@ export default function PromotionPage() {
         currency: "BDT",
       });
     }
+
   }, [data, slug]);
 
   useEffect(() => {
