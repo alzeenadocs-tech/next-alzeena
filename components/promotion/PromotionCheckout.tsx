@@ -60,17 +60,37 @@ interface PromotionCheckoutProps {
   whatsappPromptText?: string | null;
 }
 
-const SHIPPING_OPTIONS = [
-  { label: "Inside Dhaka", value: "inside", charge: 70 },
-  { label: "Sub area Dhaka", value: "sub", charge: 120 },
-  { label: "Outside Dhaka", value: "outside", charge: 150 },
+type ShippingOption = {
+  // `label` stays in English — it is sent to the backend / GTM as the area name.
+  label: string;
+  displayLabel: string;
+  description?: string;
+  value: string;
+  charge: number;
+};
+
+// Display order matches the design: outside → sub area → inside.
+// Charges and values are unchanged, so order payloads stay identical.
+const SHIPPING_OPTIONS: ShippingOption[] = [
+  { label: "Outside Dhaka", displayLabel: "ঢাকার বাহিরে", value: "outside", charge: 150 },
+  {
+    label: "Sub area Dhaka",
+    displayLabel: "ঢাকার সাব-এরিয়া",
+    description: "সাভার, গাজীপুর, নারায়ণগঞ্জ, কেরানীগঞ্জ, নবাবগঞ্জ",
+    value: "sub",
+    charge: 120,
+  },
+  { label: "Inside Dhaka", displayLabel: "ঢাকার ভিতর", value: "inside", charge: 70 },
 ];
 
+const toBengaliNumber = (value: number | string) =>
+  String(value).replace(/\d/g, (digit) => "০১২৩৪৫৬৭৮৯"[Number(digit)]);
+
 // Get shipping options with free delivery option if applicable
-const getShippingOptions = (isFree: boolean) => {
+const getShippingOptions = (isFree: boolean): ShippingOption[] => {
   if (isFree) {
     return [
-      { label: "ফ্রি ডেলিভারি 🎁", value: "free", charge: 0 },
+      { label: "ফ্রি ডেলিভারি 🎁", displayLabel: "ফ্রি ডেলিভারি 🎁", value: "free", charge: 0 },
       ...SHIPPING_OPTIONS,
     ];
   }
@@ -976,20 +996,46 @@ export default function PromotionCheckout({
             </div>
           )}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  ডেলিভারি এলাকা *
-                </label>
-                <select
-                  value={shipping}
-                  onChange={(e) => setShipping(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  {shippingOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label} {option.charge > 0 ? `- ৳${option.charge}` : ""}
-                    </option>
-                  ))}
-                </select>
+                <span className="block text-base font-bold text-gray-800 mb-3">
+                  ডেলিভারি
+                </span>
+                <div className="space-y-3" role="radiogroup" aria-label="ডেলিভারি এলাকা">
+                  {shippingOptions.map((option) => {
+                    const isSelected = shipping === option.value;
+                    return (
+                      <label
+                        key={option.value}
+                        className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-white px-4 py-3 transition ${
+                          isSelected
+                            ? "border-blue-600 ring-1 ring-blue-600"
+                            : "border-gray-300 hover:border-gray-400"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="delivery-area"
+                          value={option.value}
+                          checked={isSelected}
+                          onChange={(e) => setShipping(e.target.value)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600"
+                        />
+                        <span className="flex-1">
+                          <span className="block text-[15px] text-gray-800">
+                            {option.displayLabel}
+                            {option.charge > 0
+                              ? ` — ${toBengaliNumber(option.charge)} ৳`
+                              : ""}
+                          </span>
+                          {option.description && (
+                            <span className="mt-0.5 block text-xs leading-5 text-gray-500">
+                              ({option.description})
+                            </span>
+                          )}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
                 {hasSelectedFreeDelivery && shipping === "free" && (
                   <p className="mt-2 text-sm text-green-600 font-semibold">
                     🎉 ফ্রি ডেলিভারি সক্রিয়!
